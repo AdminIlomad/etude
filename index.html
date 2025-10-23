@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet Etude - Bureau Virtuel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .desktop-header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .desktop-header h1 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .desktop-main {
+            flex: 1;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-content: start;
+        }
+        
+        .desktop-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .desktop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .card-icon {
+            width: 24px;
+            height: 24px;
+            background: #667eea;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .card-content {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .file-explorer {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .file-item {
+            padding: 0.5rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .file-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .file-icon {
+            width: 16px;
+            height: 16px;
+            background: #ffa726;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: white;
+        }
+        
+        .action-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .action-button:hover {
+            background: #5a67d8;
+        }
+        
+        .terminal-output {
+            background: #1a1a1a;
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="desktop-header">
+        <h1>🖥️ Bureau Virtuel - Projet Etude</h1>
+    </div>
+    
+    <div class="desktop-main">
+        <div class="desktop-card">
+            <div class="card-title">
+                <div class="card-icon">📁</div>
+                Explorateur de Fichiers
+            </div>
+            <div class="card-content">
+                <div class="file-explorer">
+                    <div class="file-item" onclick="openFile('README.md')">
+                        <div class="file-icon">📄</div>
+                        README.md
+                    </div>
+                </div>
+                <button class="action-button" onclick="refreshFiles()">
+                    🔄 Actualiser
+                </button>
+            </div>
+        </div>
+        
+        <div class="desktop-card">
+            <div class="card-title">
+                <div class="card-icon">📖</div>
+                Contenu du Projet
+            </div>
+            <div class="card-content">
+                <h3>Projet: etude</h3>
+                <p>Ce projet contient actuellement un fichier README.md. Vous pouvez explorer et modifier les fichiers via cette interface de bureau virtuel.</p>
+                <button class="action-button" onclick="createNewFile()">
+                    ➕ Nouveau Fichier
+                </button>
+            </div>
+        </div>
+        
+        <div class="desktop-card">
+            <div class="card-title">
+                <div class="card-icon">⚡</div>
+                Actions Rapides
+            </div>
+            <div class="card-content">
+                <button class="action-button" onclick="openTerminal()">
+                    💻 Terminal
+                </button>
+                <button class="action-button" onclick="viewProjectInfo()">
+                    ℹ️ Info Projet
+                </button>
+                <div id="terminal" class="terminal-output" style="display: none;">
+                    <div>$ Bienvenue dans le terminal virtuel</div>
+                    <div>$ Répertoire: /workspace</div>
+                    <div>$ Tapez 'help' pour voir les commandes disponibles</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openFile(filename) {
+            alert(`Ouverture du fichier: ${filename}`);
+            // Ici, on pourrait implémenter une véritable ouverture de fichier
+        }
+        
+        function refreshFiles() {
+            location.reload();
+        }
+        
+        function createNewFile() {
+            const filename = prompt("Nom du nouveau fichier:");
+            if (filename) {
+                alert(`Création du fichier: ${filename}`);
+                // Ici, on pourrait implémenter la création de fichier
+            }
+        }
+        
+        function openTerminal() {
+            const terminal = document.getElementById('terminal');
+            terminal.style.display = terminal.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        function viewProjectInfo() {
+            alert(`Projet: etude\nRépertoire: /workspace\nFichiers: 2\nDernière modification: ${new Date().toLocaleString('fr-FR')}`);
+        }
+    </script>
+</body>
+</html>
